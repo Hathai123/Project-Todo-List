@@ -1,0 +1,95 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --main-color-1: #e6e9e9;
+    --main-color-2: #bbbfbf;
+    --main-color-3: #05ad98;
+    --main-color-4: #ffffff;
+}
+
+body {
+    background-color: var(--main-color-2);
+    width: 100vw;
+    height: 100vh;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.page {
+    margin: auto;
+    width: min(100%, 1200px);
+    height: 100%;
+    background-color: var(--main-color-4);
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    grid-template-rows: 100px 1fr;
+}
+
+header {
+    background-color: var(--main-color-3);
+    grid-column: 1/ span 2;
+    color: var(--main-color-4);
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    font-size: 36px;
+}
+
+
+/* nav */
+nav {
+    background-color: var(--main-color-1);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+nav>ul {
+    list-style-type: none;
+    font-size: 32px;
+    font-weight: 300;
+}
+
+nav>ul>li {
+    margin-bottom: 30px;
+}
+
+.navTitle:not(.active):hover,
+#showProjectName>li:not(.active):hover {
+    color: var(--main-color-3);
+}
+
+.active {
+    font-weight: 600;
+}
+
+#showProjectName {
+    list-style-type: none;
+    font-size: 28px;
+    padding-left: 30px;
+    max-height: 200px;
+    overflow-x: hidden;
+}
+
+#showProjectName>li {
+    margin-top: 15px;
+}
+
+#addBtn {
+    background-color: var(--main-color-3);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    font-size: 60px;
+    color: white;
+    border: none;
+    box-shadow: 5px 5px 5px var(--main-color-2);
+}
+
+#addBtn:hover {
+    box-shadow: none;
+}
