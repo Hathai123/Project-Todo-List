@@ -94,3 +94,152 @@ nav>ul>li {
     box-shadow: none;
 }
 
+/* display todo card */
+#todoList {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* todocard */
+.todoCard {
+    background-color: var(--main-color-1);
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    height: 60px;
+    font-size: 30px;
+}
+
+.High,
+.Medium,
+.Low {
+    width: 10px;
+    height: 100%;
+}
+
+.High {
+    background-color: red;
+}
+
+
+.Medium {
+    background-color: yellow;
+}
+
+.Low {
+    background-color: green;
+}
+
+.toDo {
+    font-weight: 300;
+}
+
+.todoCard button {
+    height: 36px;
+    border: none;
+    cursor: pointer;
+}
+
+.todoCard .detailBtn {
+    border: var(--main-color-3) solid 1.5px;
+    width: 90px;
+    font-size: 18px;
+    color: var(--main-color-3);
+
+}
+
+.showDate {
+    font-size: 20px;
+}
+
+button svg {
+    height: 90%;
+}
+
+.left,
+.right {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.right {
+    padding-right: 15px;
+}
+
+/* checkbox in todocard */
+.cardTitle {
+    margin-left: 45px;
+}
+
+.todoCard .checkContainer {
+    cursor: pointer;
+    white-space: nowrap;
+    position: relative;
+    display: block;
+}
+
+/* Hide the browser's default checkbox */
+.checkContainer input {
+    margin-right: 10px;
+    position: absolute;
+    opacity: 0;
+}
+
+/* Create a custom checkbox */
+.checkmark {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translate(0, -50%);
+    height: 30px;
+    width: 30px;
+    background-color: var(--main-color-2);
+}
+
+/* On mouse-over, add a grey background color */
+.checkContainer:hover input~.checkmark {
+    background-color: #ccc;
+}
+
+/* When the checkbox is checked, add a blue background */
+.checkContainer input:checked~.checkmark {
+    background-color: var(--main-color-3);
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+/* Show the checkmark when checked */
+.checkContainer input:checked~.checkmark:after {
+    display: block;
+}
+
+.checkContainer input:checked+.cardTitle {
+    text-decoration: line-through;
+}
+
+/* Style the checkmark/indicator */
+.checkContainer .checkmark:after {
+    left: 9px;
+    top: 3px;
+    width: 10px;
+    height: 15px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+
+/* change todocard opacity when checkbox:checked */
+.todoCard:has(input:checked){
+    opacity: 0.5;
+}
