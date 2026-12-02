@@ -15,3 +15,9 @@ function onHome(){
 // when click project's name show all todo in that project
 
 // Notes : show all notes
+
+
+// make all nav when click change style to display active
+import { loopAddActiveMechanic } from "./setActiveNav.js";
+const mainNav = document.getElementById("mainNav");
+loopAddActiveMechanic(mainNav, "nav a");

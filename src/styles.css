@@ -58,6 +58,10 @@ nav>ul>li {
     margin-bottom: 30px;
 }
 
+li>a{
+    display: block;
+}
+
 .navTitle:not(.active):hover,
 #showProjectName>li:not(.active):hover {
     color: var(--main-color-3);
