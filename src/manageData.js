@@ -44,7 +44,17 @@ let noteList = [
     }
 ];
 
-// set all todo
+// sent all todo in sort by duedate
 export function getToDoList() {
-    return todoList.map((x) => x);
+    const arr = todoList.map((x) => x);
+    return arr.sort(compareDuedate);
+}
+function compareDuedate(a, b) {
+    if (a.inputDueDate < b.inputDueDate) {
+        return -1;
+    }
+    if (a.inputDueDate > b.inputDueDate) {
+        return 1;
+    }
+    return 0;
 }
