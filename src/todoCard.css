@@ -148,3 +148,15 @@ button svg {
     opacity: 0.5;
 }
 
+/* if already pass duedate make text red */
+.isPast{
+    --isPast-color: red;
+    color: var(--isPast-color);
+}
+.isPast .detailBtn {
+    border: var(--isPast-color) solid 1.5px;
+    width: 90px;
+    font-size: 18px;
+    color: var(--isPast-color);
+
+}

@@ -28,7 +28,10 @@ function createToDoCard(data) {
     // create card
     const todoCard = createElement("div", "todoCard");
     todoCard.id = id;
-    
+    // if alreadt pass dueDate make text color red
+    if (isPast(dueDate)) {
+        todoCard.className += " isPast";
+    }
     const leftSide = createElement("div", "left");
     // showPriority
     const showPriority = createElement("div", priority);
