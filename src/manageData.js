@@ -30,7 +30,7 @@ let todoList = [
         "isActive": true
     }
 ];
-let projectList = ["p1", "p2"];
+let projectList = ["home","excercise","p1", "p2"];
 let noteList = [
     {
         "inputID": "n1",
@@ -46,7 +46,7 @@ let noteList = [
 
 // sent all todo in sort by duedate
 export function getToDoList() {
-    const arr = todoList.map((x) => x);
+    const arr = makeCopy(todoList);
     return arr.sort(compareDuedate);
 }
 function compareDuedate(a, b) {
@@ -57,4 +57,13 @@ function compareDuedate(a, b) {
         return 1;
     }
     return 0;
+}
+
+// sent all project name
+export function getProjectList() {
+    return makeCopy(projectList);
+}
+
+function makeCopy(arr){
+    return arr.map((x) => x);
 }
