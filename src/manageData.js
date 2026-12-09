@@ -7,7 +7,7 @@ let todoList = [
         "inputTitle": "aaa",
         "inputDetail": "",
         "inputProject": "",
-        "inputDueDate": "2026-12-1",
+        "inputDueDate": new Date(),
         "inputPriority": "High",
         "isActive": false
     },
@@ -16,7 +16,7 @@ let todoList = [
         "inputTitle": "bbb",
         "inputDetail": "",
         "inputProject": "",
-        "inputDueDate": "2026-12-5",
+        "inputDueDate": new Date().setDate(new Date().getDate() + 6),
         "inputPriority": "Medium",
         "isActive": true
     },
@@ -25,7 +25,7 @@ let todoList = [
         "inputTitle": "ccc",
         "inputDetail": "",
         "inputProject": "p1",
-        "inputDueDate": "2026-12-3",
+        "inputDueDate": new Date().setDate(new Date().getDate() - 3),
         "inputPriority": "Low",
         "isActive": true
     }
