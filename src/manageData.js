@@ -1,4 +1,6 @@
 // manageData.js
+import { addDays } from 'date-fns';
+const today = new Date();
 
 // example data
 let todoList = [
@@ -7,7 +9,7 @@ let todoList = [
         "inputTitle": "aaa",
         "inputDetail": "",
         "inputProject": "",
-        "inputDueDate": new Date(),
+        "inputDueDate": today,
         "inputPriority": "High",
         "isActive": false
     },
@@ -16,7 +18,7 @@ let todoList = [
         "inputTitle": "bbb",
         "inputDetail": "",
         "inputProject": "",
-        "inputDueDate": new Date().setDate(new Date().getDate() + 6),
+        "inputDueDate": addDays(today, 6),
         "inputPriority": "Medium",
         "isActive": true
     },
@@ -25,12 +27,12 @@ let todoList = [
         "inputTitle": "ccc",
         "inputDetail": "",
         "inputProject": "p1",
-        "inputDueDate": new Date().setDate(new Date().getDate() - 3),
+        "inputDueDate": addDays(today, -3),
         "inputPriority": "Low",
         "isActive": true
     }
 ];
-let projectList = ["home","excercise","p1", "p2"];
+let projectList = ["home", "excercise", "p1", "p2"];
 let noteList = [
     {
         "inputID": "n1",
@@ -64,6 +66,6 @@ export function getProjectList() {
     return makeCopy(projectList);
 }
 
-function makeCopy(arr){
+function makeCopy(arr) {
     return arr.map((x) => x);
 }

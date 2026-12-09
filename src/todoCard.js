@@ -17,7 +17,7 @@ export function createToDoList() {
 
 // return condition for data toshow in todo card base on page state we're in
 import { getState } from "./pageState.js";
-import { isToday, isWithinInterval, subDays, addDays } from 'date-fns';
+import { isToday, isWithinInterval, subDays, addDays, endOfDay } from 'date-fns';
 function checkCon(data) {
     const project = data["inputProject"];
     const dueDate = data["inputDueDate"];
@@ -48,7 +48,7 @@ function createToDoCard(data) {
     const todoCard = createElement("div", "todoCard");
     todoCard.id = id;
     // if alreadt pass dueDate make text color red
-    if (isPast(dueDate)) {
+    if (isPast(endOfDay(dueDate))) {
         todoCard.className += " isPast";
     }
     const leftSide = createElement("div", "left");
