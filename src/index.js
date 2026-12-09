@@ -1,22 +1,22 @@
 import "./styles.css";
 import { createToDoList } from "./todoCard.js";
-import pageState from "./pageState.js";
+import { getState, setState } from "./pageState.js";
 import { clearContent } from "./setContent.js";
 
 
 // Home : show all todo
-const onHome = changeStatePage("_Home");
+const onHome = changeStatePage("__Home");
 const navHome = document.getElementById("navHome")
 navHome.addEventListener("click", onHome);
 onHome();
 
 // Today : show todo that due today
-const onToday = changeStatePage("_Today");
+const onToday = changeStatePage("__Today");
 const navToday = document.getElementById("navToday")
 navToday.addEventListener("click", onToday);
 
 // Week : show todo that will due in 7 day
-const onWeek = changeStatePage("_Week");
+const onWeek = changeStatePage("__Week");
 const navWeek = document.getElementById("navWeek")
 navWeek.addEventListener("click", onWeek);
 
@@ -28,6 +28,8 @@ for (let project of getProjectList()) {
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.textContent = project;
+    const onProject = changeStatePage(project);
+    a.addEventListener("click",onProject);
     li.appendChild(a);
     showProjectName.appendChild(li);
 }
@@ -44,10 +46,9 @@ loopAddActiveMechanic(mainNav, "nav a");
 // make fuction to create function for change page
 function changeStatePage(state) {
     return function returnedFunction() {
-        if (state !== pageState.getState()) {
+        if (state !== getState()) {
             const content = document.getElementById("content");
-            pageState.setState(state);
-            console.log(pageState.getState());
+            setState(state);
             clearContent(content);
             content.appendChild(createToDoList());
         }

@@ -7,14 +7,33 @@ export function createToDoList() {
     const todoList = document.createElement("div");
     todoList.id = "todoList";
     for (let data of getToDoList()) {
-        const todoCard = createToDoCard(data);
-        todoList.appendChild(todoCard);
-
+        if (checkCon(data)) {
+            const todoCard = createToDoCard(data);
+            todoList.appendChild(todoCard);
+        }
     }
     return todoList;
 }
 
+// return condition for data toshow in todo card base on page state we're in
+import { getState } from "./pageState.js";
+import { isToday, isWithinInterval, subDays, addDays } from 'date-fns';
+function checkCon(data) {
+    const project = data["inputProject"];
+    const dueDate = data["inputDueDate"];
+    switch (getState()) {
+        case "__Home": return true;
+        case "__Today": return isToday(dueDate);
+        case "__Week":
+            return isWithinInterval(dueDate, {
+                start: subDays(new Date(), 1),
+                end: addDays(new Date(), 6)
+            });
+        default: return (project === getState());
+    }
+}
 
+// create todo card
 function createToDoCard(data) {
     // set variable for show from data
     const id = data["inputID"];
