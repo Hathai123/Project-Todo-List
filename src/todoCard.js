@@ -1,7 +1,9 @@
 import "./todoCard.css";
 import { getToDoList } from "./manageData.js";
-
+import { createElement } from "./setContent.js";
 import { format, isPast } from 'date-fns';
+
+import {alertDetail} from "./alert/callAlert.js";
 
 export function createToDoList() {
     const todoList = document.createElement("div");
@@ -75,7 +77,7 @@ function createToDoCard(data) {
     const detailBtn = createElement("button", "detailBtn");
     detailBtn.textContent = "Details";
     detailBtn.addEventListener("click", () => {
-        alert("detail click");
+        alertDetail(title,id);
     })
     // show dueDate
     const showDueDate = createElement("div", "showDate");
@@ -109,12 +111,6 @@ function createToDoCard(data) {
 
 }
 
-// create element by element type and class name
-function createElement(element, className) {
-    const node = document.createElement(element);
-    node.className = className;
-    return node;
-}
 
 // create element by element type and class name
 function createSVG(title, path) {

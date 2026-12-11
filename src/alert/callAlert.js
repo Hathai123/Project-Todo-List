@@ -1,0 +1,36 @@
+import "./callAlert.css"
+import { clearContent,createElement } from "../setContent.js";
+
+
+const forAlert = document.getElementById("forAlert");
+// add button => alert input for create + nav to switch input for 1.create todo 2.create project 3. create note
+
+// edit button => alert input for create todo with all the data on form
+
+// detail button => alert detail in todo card
+import showDetail from "./showDetail.js";
+export const alertDetail = (title,dataID) => {
+    const alertBox = createElement("div", "alertBox");
+    const alertContent = createElement("div", "alertContent");
+    alertContent.appendChild(createHeader(`${title}'s details`, alertBox));
+    const detailContent = showDetail(dataID);
+    alertContent.appendChild(detailContent);
+    alertBox.appendChild(alertContent);
+    forAlert.appendChild(alertBox);
+}
+
+
+function createHeader(textcontent, close) {
+    const header = document.createElement("header");
+    const headText = document.createElement("div");
+    headText.textContent = textcontent;
+    const closeBtn = document.createElement("button");
+    closeBtn.className = "closeBtn";
+    closeBtn.textContent = "×";
+    closeBtn.addEventListener("click", () => {
+        clearContent(close.parentNode);
+    });
+    header.appendChild(headText);
+    header.appendChild(closeBtn);
+    return header;
+}

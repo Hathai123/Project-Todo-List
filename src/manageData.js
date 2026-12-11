@@ -69,3 +69,12 @@ export function getProjectList() {
 function makeCopy(arr) {
     return arr.map((x) => x);
 }
+
+export function getToDoByID(id){
+    return findObjectByID(todoList, id);
+}
+
+function findObjectByID(arr, id) {
+    const index = arr.findIndex((obj) => obj["inputID"] === id);
+    return arr[index];
+}

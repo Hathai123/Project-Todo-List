@@ -288,6 +288,7 @@ button svg {
     left: 25px;
 }
 
+/* for alert from detail button */
 .alertContent .detailContent {
     background-color: white;
     font-size: 26px;
