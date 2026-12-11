@@ -108,16 +108,55 @@
         <div class="alertBox">
             <div class="alertContent">
                 <header>
-                    <p>Title 1's details</p>
+                    <p>Add...</p>
                     <button class="closeBtn">×</button>
                 </header>
-                <div class="detailContent">
+                <!-- <div class="detailContent">
                     <p><span class="subject">Title :</span><span>Title 1</span></p>
                     <p><span class="subject">Detail :</span><span>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks toyjyjyj
                         </span></p>
                     <p><span class="subject">Project :</span><span>p1</span></p>
                     <p><span class="subject">DueDate :</span><span>2026-8-9</span></p>
                     <p><span class="subject">Priority :</span><span>High</span></p>
+                </div> -->
+                <nav id="inputNav">
+                    <ul>
+                        <li><a id="navToDo" class="navTitle active">To Do</a></li>
+                        <li><a id="navProject" class="navTitle">Project</a></li>
+                        <li><a id="navNote" class="navTitle">Notes</a></li>
+                    </ul>
+                </nav>
+                <div class="inputContent">
+                    <form name="inputToDo">
+                        <input id="inputID" name="inputID" type="hidden">
+                        <input id="inputTitle" name="inputTitle" type="text" required minlength="1" maxlength="40"
+                            placeholder="Title : e.g Pay bills">
+                        <textarea id="inputDetail" name="inputDetail" maxlength="400"
+                            placeholder="Details : e.g internet, phone, rent"></textarea>
+                        <div>
+                            <label for="inputProject">Project : </label>
+                            <select id="inputProject" name="inputProject">
+                                <option value="">---None---</option>
+                                <option value="p1">p1</option>
+                                <option value="p2">p2</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="inputDueDate">Due Date : </label>
+                            <input id="inputDueDate" name="inputDueDate" type="date">
+                        </div>
+                        <div>
+                            <span>Priority : </span>
+                            <input id="priorityHigh" name="inputPriority" type="radio" checked>
+                            <label for="priorityHigh">High</label>
+                            <input id="priorityMedium" name="inputPriority" type="radio">
+                            <label for="priorityMedium">Medium</label>
+                            <input id="priorityLow" name="inputPriority" type="radio">
+                            <label for="priorityLow">Low</label>
+                        </div>
+                        <!-- <div class="flexBlank"></div> -->
+                        <button id="submitBtn" type="submit">submit</button>
+                    </form>
                 </div>
             </div>
         </div>

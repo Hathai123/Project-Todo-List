@@ -244,7 +244,6 @@ button svg {
     opacity: 0.5;
 }
 
-
 /* css for alert box */
 .alertBox {
     position: fixed;
@@ -265,7 +264,6 @@ button svg {
     background-color: var(--main-color-1);
     width: min(800px, 80%);
     min-width: 380px;
-    min-height: 500px;
     border-radius: 5px;
     display: grid;
     grid-template-rows: 60px 1fr;
@@ -292,12 +290,68 @@ button svg {
 .alertContent .detailContent {
     background-color: white;
     font-size: 26px;
-    line-height: 2;
+    line-height: 1.5;
     padding: 25px;
+}
+.detailContent p{
+    margin-bottom: 15px;
 }
 
 .detailContent .subject{
     display: inline-block;
     width: 135px;
     font-weight: 600;
+}
+
+/* set min height for add alert */
+.alertContent nav{
+    height: 470px;
+}
+
+/* for alert input */
+.alertContent .inputContent {
+    background-color: var(--main-color-4);
+    padding: 30px;
+    min-width: 600px;
+}
+
+.inputContent form {
+    height: 100%;
+    gap: 10px;
+    font-size: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.inputContent input {
+    font-size: 18px;
+}
+
+.inputContent #inputTitle {
+    font-size: 24px;
+    height: 50px;
+}
+
+.inputContent #inputDetail {
+    font-size: 18px;
+    line-height: 1.5;
+    height: 175px;
+}
+
+.inputContent #inputProject {
+    font-size: 18px;
+}
+
+.flexBlank{
+    flex: 1;
+}
+
+.inputContent #submitBtn {
+    font-size: 20px;
+    height: 50px;
+}
+
+
+.inputContent label, .inputContent span {
+    margin-right: 5px;
 }
