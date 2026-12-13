@@ -70,7 +70,7 @@ function inputPriority() {
         const input = createInput(theID, "inputPriority", "radio");
         input.value = choice;
         if (i === 0)
-            input.checked = true;
+            input.defaultChecked = true;
         const label = createLabel(theID, choice);
         prioritySection.appendChild(input);
         prioritySection.appendChild(label);
@@ -121,6 +121,7 @@ export function formTodo(id) {
         e.preventDefault();
         const formData = new FormData(form);
         console.log(Object.fromEntries(formData));
+        form.reset();
         closeAlert();
     })
     return form;
