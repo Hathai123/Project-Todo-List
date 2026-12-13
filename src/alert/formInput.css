@@ -1,0 +1,50 @@
+/* for alert input */
+.alertContent .inputContent {
+    background-color: var(--main-color-4);
+    padding: 30px;
+    min-width: 600px;
+}
+
+.inputContent form {
+    height: 100%;
+    gap: 10px;
+    font-size: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.inputContent input {
+    font-size: 18px;
+}
+
+.inputContent #inputTitle {
+    font-size: 24px;
+    height: 50px;
+}
+
+.inputContent #inputDetail {
+    font-size: 18px;
+    line-height: 1.5;
+    height: 175px;
+}
+
+.inputContent #inputProject {
+    font-size: 18px;
+}
+
+.inputContent #submitBtn {
+    font-size: 20px;
+    height: 50px;
+}
+
+.inputContent label, .inputContent span {
+    margin-right: 5px;
+}
+
+.inputContent input[type="radio"]{
+    margin-right: 5px;
+}
+
+.inputContent label {
+    margin-right: 15px;
+}

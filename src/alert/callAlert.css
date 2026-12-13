@@ -53,3 +53,8 @@
     width: 135px;
     font-weight: 600;
 }
+
+/* set min height for add alert */
+.alertContent nav{
+    height: 470px;
+}

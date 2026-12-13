@@ -37,6 +37,10 @@ for (let project of getProjectList()) {
 
 // Notes : show all notes
 
+// Add button : when click alert input form
+import { alertAdd } from "./alert/callAlert.js";
+const addBtn = document.getElementById("addBtn");
+addBtn.addEventListener("click",alertAdd);
 
 // make all nav when click change style to display active
 import { loopAddActiveMechanic } from "./setActiveNav.js";

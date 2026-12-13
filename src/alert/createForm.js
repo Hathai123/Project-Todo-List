@@ -1,0 +1,152 @@
+import "./formInput.css";
+import { clearContent } from "../setContent.js";
+
+// form
+function inputID() {
+    const inputID = createInput("inputID", "inputID", "hidden");
+    return inputID;
+};
+
+function inputTitle(placeholder) {
+    const inputTitle = createInput("inputTitle", "inputTitle", "text");
+    inputTitle.required = true;
+    inputTitle.minLength = 1;
+    inputTitle.maxLength = 40;
+    inputTitle.placeholder = placeholder;
+    return inputTitle;
+};
+
+function inputDetail(placeholder) {
+    const inputDetail = document.createElement("textarea");
+    inputDetail.id = "inputDetail";
+    inputDetail.name = "inputDetail";
+    inputDetail.maxLength = 400;
+    inputDetail.placeholder = placeholder;
+    return inputDetail;
+};
+
+function inputDueDate() {
+    const dueDateSection = document.createElement("div");
+    const labelDueDate = createLabel("inputDueDate", "Due Date : ");
+    const inputDueDate = createInput("inputDueDate", "inputDueDate", "date");
+    inputDueDate.required = true;
+    dueDateSection.appendChild(labelDueDate);
+    dueDateSection.appendChild(inputDueDate);
+    return dueDateSection;
+};
+
+import { getProjectList } from "../manageData.js";
+function inputProject() {
+    const projectSection = document.createElement("div");
+    const inputProject = document.createElement("select");
+    inputProject.id = "inputProject";
+    inputProject.name = "inputProject";
+    const labelProject = createLabel("inputProject", "Project : ");
+    projectSection.appendChild(labelProject);
+    projectSection.appendChild(inputProject);
+    const defaultOption = document.createElement("option");
+    defaultOption.textContent = "---None---"
+    defaultOption.value = "";
+    inputProject.appendChild(defaultOption);
+    const projectList = getProjectList();
+    for (let i = 0; i < projectList.length; i++) {
+        const option = document.createElement("option");
+        option.textContent = projectList[i];
+        option.value = projectList[i];
+        inputProject.appendChild(option);
+    }
+    return projectSection;
+};
+
+function inputPriority() {
+    const prioritySection = document.createElement("div");
+    const priorityHead = document.createElement("span");
+    priorityHead.textContent = "Priority : ";
+    prioritySection.appendChild(priorityHead);
+    const priorityChoices = ["High", "Medium", "Low"];
+    for (let i = 0; i < priorityChoices.length; i++) {
+        const choice = priorityChoices[i];
+        const theID = "priority" + choice;
+        const input = createInput(theID, "inputPriority", "radio");
+        input.value = choice;
+        if (i === 0)
+            input.checked = true;
+        const label = createLabel(theID, choice);
+        prioritySection.appendChild(input);
+        prioritySection.appendChild(label);
+    }
+    return prioritySection;
+};
+
+function submitBtn() {
+    const submitBtn = document.createElement("button");
+    submitBtn.type = "submit";
+    submitBtn.id = "submitBtn";
+    submitBtn.textContent = "submit";
+    return submitBtn;
+};
+
+
+function createInput(id, name, type) {
+    const input = document.createElement("input");
+    input.id = id;
+    input.name = name;
+    input.type = type;
+    return input;
+};
+
+function createLabel(id, content) {
+    const label = document.createElement("label");
+    label.htmlFor = id;
+    label.textContent = content;
+    return label;
+};
+
+function closeAlert() {
+    const forAlert = document.getElementById("forAlert");
+    clearContent(forAlert);
+}
+
+// form input todo
+export function formTodo(id) {
+    const form = document.createElement("form");
+    form.appendChild(inputID());
+    form.appendChild(inputTitle("Title : e.g Pay bills"));
+    form.appendChild(inputDetail("Details : e.g internet, phone, rent"));
+    form.appendChild(inputProject());
+    form.appendChild(inputDueDate());
+    form.appendChild(inputPriority());
+    form.appendChild(submitBtn());
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        closeAlert();
+    })
+    return form;
+};
+
+// form input project
+export function formProject() {
+    const form = document.createElement("form");
+    form.appendChild(inputID());
+    form.appendChild(inputTitle("Title : e.g Work, Home"));
+    form.appendChild(submitBtn());
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        closeAlert();
+    })
+    return form;
+};
+
+// form input note
+export function formNote() {
+    const form = document.createElement("form");
+    form.appendChild(inputID());
+    form.appendChild(inputTitle("Title : e.g Must Buy"));
+    form.appendChild(inputDetail("Details : e.g 2 Milks, 1 Egg"));
+    form.appendChild(submitBtn());
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        closeAlert();
+    })
+    return form;
+};

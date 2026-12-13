@@ -1,15 +1,28 @@
 import "./callAlert.css"
-import { clearContent,createElement } from "../setContent.js";
+import { clearContent, createElement } from "../setContent.js";
 
 
 const forAlert = document.getElementById("forAlert");
 // add button => alert input for create + nav to switch input for 1.create todo 2.create project 3. create note
+import navForm from "./navInput.js";
+export function alertAdd() {
+    const alertBox = createElement("div", "alertBox");
+    const alertContent = createElement("div", "alertContent");
+    alertContent.appendChild(createHeader(`Add...`, alertBox));
+    const inputContent = document.createElement("div");
+    inputContent.className = "inputContent";
+    alertContent.appendChild(navForm(inputContent));
+    alertContent.appendChild(inputContent);
+    alertBox.appendChild(alertContent);
+    forAlert.appendChild(alertBox);
+    
+}
 
 // edit button => alert input for create todo with all the data on form
 
 // detail button => alert detail in todo card
 import showDetail from "./showDetail.js";
-export const alertDetail = (title,dataID) => {
+export function alertDetail(title, dataID) {
     const alertBox = createElement("div", "alertBox");
     const alertContent = createElement("div", "alertContent");
     alertContent.appendChild(createHeader(`${title}'s details`, alertBox));
