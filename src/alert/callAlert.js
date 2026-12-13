@@ -19,6 +19,20 @@ export function alertAdd() {
 }
 
 // edit button => alert input for create todo with all the data on form
+import { formTodo } from "./createForm.js";
+import { editToDo } from "./editForm.js";
+export function alertEdit(title, dataID) {
+    const alertBox = createElement("div", "alertBox");
+    const alertContent = createElement("div", "alertContent");
+    alertContent.appendChild(createHeader(`Edit ${title}`, alertBox));
+    const inputContent = document.createElement("div");
+    inputContent.className = "inputContent";
+    inputContent.appendChild(formTodo());
+    alertContent.appendChild(inputContent);
+    alertBox.appendChild(alertContent);
+    forAlert.appendChild(alertBox);
+    editToDo(dataID);
+}
 
 // detail button => alert detail in todo card
 import showDetail from "./showDetail.js";

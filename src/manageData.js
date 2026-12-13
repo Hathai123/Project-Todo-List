@@ -25,7 +25,7 @@ let todoList = [
     {
         "inputID": "ccc",
         "inputTitle": "ccc",
-        "inputDetail": "",
+        "inputDetail": "asdfjklje",
         "inputProject": "p1",
         "inputDueDate": addDays(today, -3),
         "inputPriority": "Low",

@@ -119,6 +119,8 @@ export function formTodo(id) {
     form.appendChild(submitBtn());
     form.addEventListener("submit", (e) => {
         e.preventDefault();
+        const formData = new FormData(form);
+        console.log(Object.fromEntries(formData));
         closeAlert();
     })
     return form;
