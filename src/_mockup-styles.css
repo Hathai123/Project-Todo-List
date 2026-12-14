@@ -94,9 +94,45 @@ nav>ul>li {
     box-shadow: none;
 }
 
+#content {
+    padding: 30px;
+}
+
+/* project name */
+.projectName{
+    font-size: 50px;
+    margin-bottom: 40px;
+}
+
+.projectName button{
+    position: relative;
+    height: 36px;
+    border: none;
+    cursor: pointer;
+    background:none;
+    opacity: 40%;
+}
+
+.emptyProject{
+    font-size: 30px;
+    line-height: 1.5;
+    text-align: center;
+}
+.emptyProject button {
+    font-size: 24px;
+    margin-top: 20px;
+    padding: 10px;
+    cursor: pointer;
+
+}
+
+a:not(.active){
+    cursor: pointer;
+}
+
+
 /* display todo card */
 #todoList {
-    padding: 30px;
     display: flex;
     flex-direction: column;
     gap: 30px;
