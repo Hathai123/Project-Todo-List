@@ -17,7 +17,6 @@
     background-color: var(--main-color-1);
     width: min(800px, 80%);
     min-width: 380px;
-    min-height: 500px;
     border-radius: 5px;
     display: grid;
     grid-template-rows: 60px 1fr;

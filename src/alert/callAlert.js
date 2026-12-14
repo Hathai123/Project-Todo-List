@@ -46,6 +46,21 @@ export function alertDetail(title, dataID) {
     forAlert.appendChild(alertBox);
 }
 
+// edit button under project name alert project form
+import { formProject } from "./createForm.js";
+import { editProject } from "./editForm.js";
+export function alertEditProject(project) {
+    const alertBox = createElement("div", "alertBox");
+    const alertContent = createElement("div", "alertContent");
+    alertContent.appendChild(createHeader("Change project's name", alertBox));
+    const inputContent = document.createElement("div");
+    inputContent.className = "inputContent";
+    inputContent.appendChild(formProject());
+    alertContent.appendChild(inputContent);
+    alertBox.appendChild(alertContent);
+    forAlert.appendChild(alertBox);
+    editProject(project);
+}
 
 function createHeader(textcontent, close) {
     const header = document.createElement("header");

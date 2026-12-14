@@ -1,11 +1,12 @@
 import "./todoCard.css";
 import { getToDoList } from "./manageData.js";
-import { createElement } from "./setContent.js";
+import { createElement,createSVG } from "./setContent.js";
 import { format, isPast } from 'date-fns';
 
 import {alertDetail,alertEdit} from "./alert/callAlert.js";
 
 export function createToDoList() {
+    const content = document.getElementById("content");
     const todoList = document.createElement("div");
     todoList.id = "todoList";
     for (let data of getToDoList()) {
@@ -14,7 +15,7 @@ export function createToDoList() {
             todoList.appendChild(todoCard);
         }
     }
-    return todoList;
+    content.appendChild(todoList);
 }
 
 // return condition for data toshow in todo card base on page state we're in
@@ -111,19 +112,6 @@ function createToDoCard(data) {
 
 }
 
-
-// create element by element type and class name
-function createSVG(title, path) {
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    const svgTitle = document.createElement("title");
-    svgTitle.textContent = title;
-    const svgPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    svgPath.setAttribute("d", path);
-    svg.appendChild(svgTitle);
-    svg.appendChild(svgPath);
-    return svg;
-}
 
 // format date in '01 DEC 2026'
 function formatDate(date) {

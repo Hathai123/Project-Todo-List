@@ -1,12 +1,12 @@
 import { getToDoByID } from "../manageData.js";
 import { format } from 'date-fns';
 
-const inputID = document.getElementById("inputID");
-const inputTitle = document.getElementById("inputTitle");
-const inputDetail = document.getElementById("inputDetail");
-const inputProject = document.getElementById("inputProject");
-const inputDueDate = document.getElementById("inputDueDate");
-const inputPriority = document.getElementById("inputPriority");
+// const inputID = document.getElementById("inputID");
+// const inputTitle = document.getElementById("inputTitle");
+// const inputDetail = document.getElementById("inputDetail");
+// const inputProject = document.getElementById("inputProject");
+// const inputDueDate = document.getElementById("inputDueDate");
+// const inputPriority = document.getElementById("inputPriority");
 
 export function editToDo(dataID) {
     const data = getToDoByID(dataID);
@@ -38,4 +38,11 @@ export function editToDo(dataID) {
 
 function formatDate(date) {
     return format(new Date(date), 'yyyy-MM-dd');
+}
+
+export function editProject(project) {
+    const inputID = document.getElementById("inputID");
+    inputID.value = project;
+    const inputTitle = document.getElementById("inputTitle");
+    inputTitle.value = project;
 }
