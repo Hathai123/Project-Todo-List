@@ -1,3 +1,4 @@
+// this script make input form for alert
 import "./formInput.css";
 import { clearContent } from "../setContent.js";
 
@@ -107,9 +108,11 @@ function closeAlert() {
     clearContent(forAlert);
 }
 
+import { addData } from "../manageData.js";
 // form input todo
 export function formTodo(id) {
     const form = document.createElement("form");
+    form.name = "formToDo";
     form.appendChild(inputID());
     form.appendChild(inputTitle("Title : e.g Pay bills"));
     form.appendChild(inputDetail("Details : e.g internet, phone, rent"));
@@ -119,10 +122,7 @@ export function formTodo(id) {
     form.appendChild(submitBtn());
     form.addEventListener("submit", (e) => {
         e.preventDefault();
-        const formData = new FormData(form);
-        console.log(Object.fromEntries(formData));
-        form.reset();
-        closeAlert();
+        submitForm(form);
     })
     return form;
 };
@@ -130,12 +130,13 @@ export function formTodo(id) {
 // form input project
 export function formProject() {
     const form = document.createElement("form");
+    form.name = "formProject";
     form.appendChild(inputID());
     form.appendChild(inputTitle("Title : e.g Work, Home"));
     form.appendChild(submitBtn());
     form.addEventListener("submit", (e) => {
         e.preventDefault();
-        closeAlert();
+        submitForm(form);
     })
     return form;
 };
@@ -143,13 +144,26 @@ export function formProject() {
 // form input note
 export function formNote() {
     const form = document.createElement("form");
+    form.name = "formNote";
     form.appendChild(inputID());
     form.appendChild(inputTitle("Title : e.g Must Buy"));
     form.appendChild(inputDetail("Details : e.g 2 Milks, 1 Egg"));
     form.appendChild(submitBtn());
     form.addEventListener("submit", (e) => {
         e.preventDefault();
-        closeAlert();
+        submitForm(form);
     })
     return form;
 };
+// when submit data if inputId have value mean edit if not mean add new data
+function submitForm(form) {
+    const inputID = form["inputID"].value;
+    if (inputID) {
+        editData(form);
+    }
+    else {
+        addData(form);
+    }
+    form.reset();
+    closeAlert();
+}

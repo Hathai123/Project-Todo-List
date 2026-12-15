@@ -5,44 +5,44 @@ const today = new Date();
 // example data
 let todoList = [
     {
-        "inputID": "aaa",
-        "inputTitle": "aaa",
+        "inputID": "example1",
+        "inputTitle": "summary project",
         "inputDetail": "",
-        "inputProject": "",
+        "inputProject": "work",
         "inputDueDate": today,
         "inputPriority": "High",
         "isActive": false
     },
     {
-        "inputID": "bbb",
-        "inputTitle": "bbb",
-        "inputDetail": "",
+        "inputID": "example2",
+        "inputTitle": "Buy Eggs",
+        "inputDetail": "1 pack",
         "inputProject": "",
-        "inputDueDate": addDays(today, 6),
+        "inputDueDate": addDays(today, 1),
         "inputPriority": "Medium",
         "isActive": true
     },
     {
-        "inputID": "ccc",
-        "inputTitle": "ccc",
-        "inputDetail": "asdfjklje",
-        "inputProject": "p1",
+        "inputID": "example3",
+        "inputTitle": "Jogging",
+        "inputDetail": "",
+        "inputProject": "excercise",
         "inputDueDate": addDays(today, -3),
         "inputPriority": "Low",
         "isActive": true
     }
 ];
-let projectList = ["home", "excercise", "p1", "p2"];
+let projectList = ["work", "excercise"];
 let noteList = [
     {
         "inputID": "n1",
-        "inputTitle": "n1",
-        "inputDetail": "asdf"
+        "inputTitle": "Shopping List",
+        "inputDetail": "-milk\n-butter\n-meat"
     },
     {
         "inputID": "n2",
-        "inputTitle": "n2",
-        "inputDetail": "qwer"
+        "inputTitle": "Lunch",
+        "inputDetail": "pasta 2"
     }
 ];
 
@@ -70,11 +70,53 @@ function makeCopy(arr) {
     return arr.map((x) => x);
 }
 
-export function getToDoByID(id){
+export function getToDoByID(id) {
     return findObjectByID(todoList, id);
 }
 
 function findObjectByID(arr, id) {
     const index = arr.findIndex((obj) => obj["inputID"] === id);
     return arr[index];
+}
+
+// check form and add to their respective form
+export function addData(form) {
+    switch (form.name) {
+        case "formToDo": addToDo(form); break;
+        case "formProject": addProject(form); break;
+        case "formNote": addNote(form); break;
+    }
+}
+//  add new data to toDoList
+function addToDo(form) {
+    const formData = new FormData(form);
+    const dataObj = Object.fromEntries(formData);
+    dataObj.inputID = crypto.randomUUID();
+    dataObj.isActive = true;
+    todoList.push(dataObj);
+    console.log(todoList);
+}
+//  add new data to projectList
+function addProject(form) {
+    const formData = new FormData(form);
+    const dataObj = Object.fromEntries(formData);
+    projectList.push(dataObj.inputTitle);
+    console.log(projectList);
+}
+//  add new data to noteList
+function addNote(form) {
+    const formData = new FormData(form);
+    const dataObj = Object.fromEntries(formData);
+    dataObj.inputID = crypto.randomUUID();
+    noteList.push(dataObj);
+    console.log(noteList);
+}
+
+// check form and add to their respective form
+export function editData(form) {
+    switch (form.name) {
+        case "formToDo": editToDo(form); break;
+        case "formProject": editProject(form); break;
+        case "formNote": editNote(form); break;
+    }
 }
