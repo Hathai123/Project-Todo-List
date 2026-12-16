@@ -66,6 +66,10 @@ export function getProjectList() {
     return makeCopy(projectList);
 }
 
+export function getNoteList() {
+    return makeCopy(noteList);
+}
+
 function makeCopy(arr) {
     return arr.map((x) => x);
 }

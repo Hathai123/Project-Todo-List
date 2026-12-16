@@ -22,7 +22,6 @@ body {
     margin: auto;
     width: min(100%, 1200px);
     height: 100%;
-    background-color: var(--main-color-4);
     display: grid;
     grid-template-columns: 300px 1fr;
     grid-template-rows: 100px 1fr;
@@ -100,6 +99,8 @@ li>a{
 
 #content {
     padding: 30px;
+    background-color: var(--main-color-4);
+    overflow: scroll;
 }
 
 /* project name */

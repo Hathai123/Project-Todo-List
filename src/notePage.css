@@ -1,0 +1,37 @@
+/* css for display Note */
+#noteList {
+    max-width: 80vw;
+    margin: auto;
+    columns: 3 280px;
+    column-gap: 20px;
+}
+
+#noteList .note {
+    display: inline-block;
+    width: 100%;
+    background-color: var(--main-color-1);
+    padding: 30px;
+    min-height: 145px;
+    font-weight: 200;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.note .closeBtn {
+    position: absolute;
+    top: 0;
+    right: 10px;
+    font-size: 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.note>.title {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.note>.detail {
+    font-size: 26px;
+}

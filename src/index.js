@@ -37,6 +37,10 @@ for (let project of getProjectList()) {
 
 
 // Notes : show all notes
+import { notePage } from "./notePage.js";
+const onNotes = changeStatePage("__Note",notePage);
+const navNotes = document.getElementById("navNotes")
+navNotes.addEventListener("click", onNotes);
 
 // Add button : when click alert input form
 import { alertAdd } from "./alert/callAlert.js";
