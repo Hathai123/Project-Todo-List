@@ -1,4 +1,4 @@
-function activeMechanic(parent,node) {
+export function activeMechanic(parent,node) {
     node.addEventListener("click", () => {
         if (!node.className.includes("active")) {
             const current = parent.getElementsByClassName("active");
@@ -8,11 +8,9 @@ function activeMechanic(parent,node) {
     })
 }
 
-function loopAddActiveMechanic(parent, selector) {
+export function loopAddActiveMechanic(parent, selector) {
     const navList = parent.querySelectorAll(selector);
     for (let nav of navList) {
         activeMechanic(parent, nav);
     }
 }
-
-export { loopAddActiveMechanic };

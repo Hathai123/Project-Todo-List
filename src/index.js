@@ -1,9 +1,6 @@
 import "./styles.css";
 import { createToDoList } from "./todoCard.js";
-import { getState, setState } from "./pageState.js";
-import { clearContent } from "./setContent.js";
-import { projectPage } from "./projectPage.js";
-
+import { changeStatePage } from "./pageState.js";
 
 // Home : show all todo
 const onHome = changeStatePage("__Home",createToDoList);
@@ -20,20 +17,6 @@ navToday.addEventListener("click", onToday);
 const onWeek = changeStatePage("__Week",createToDoList);
 const navWeek = document.getElementById("navWeek")
 navWeek.addEventListener("click", onWeek);
-
-// Projects : under it show all project's name
-// when click project's name show all todo in that project
-import { getProjectList } from "./manageData.js";
-const showProjectName = document.getElementById("showProjectName");
-for (let project of getProjectList()) {
-    const li = document.createElement("li");
-    const a = document.createElement("a");
-    a.textContent = project;
-    const onProject = changeStatePage(project,projectPage);
-    a.addEventListener("click",onProject);
-    li.appendChild(a);
-    showProjectName.appendChild(li);
-}
 
 
 // Notes : show all notes
@@ -52,14 +35,10 @@ import { loopAddActiveMechanic } from "./setActiveNav.js";
 const mainNav = document.getElementById("mainNav");
 loopAddActiveMechanic(mainNav, "nav a");
 
-// make fuction to create function for change page
-function changeStatePage(state,pageContent) {
-    return function returnedFunction() {
-        if (state !== getState()) {
-            const content = document.getElementById("content");
-            setState(state);
-            clearContent(content);
-            pageContent();
-        }
-    }
+// Projects : under it show all project's name
+// when click project's name show all todo in that project
+import { getProjectList } from "./manageData.js";
+import { projectOnNav } from "./navProjectName.js";
+for (let project of getProjectList()) {
+    projectOnNav(project);
 }
