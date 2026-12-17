@@ -1,9 +1,9 @@
 import "./todoCard.css";
 import { getToDoList } from "./manageData.js";
-import { createElement,createSVG } from "./setContent.js";
+import { createElement, createSVG } from "./setContent.js";
 import { format, isPast } from 'date-fns';
 
-import {alertDetail,alertEdit} from "./alert/callAlert.js";
+import { alertDetail, alertEdit } from "./alert/callAlert.js";
 
 export function createToDoList() {
     const content = document.getElementById("content");
@@ -18,9 +18,19 @@ export function createToDoList() {
     content.appendChild(todoList);
 }
 
+// create 1 todo card when just add new todo
+export function createOneToDo(data) {
+    const todoList = document.getElementById("todoList");
+    if (checkCon(data)) {
+        const todoCard = createToDoCard(data);
+        todoList.appendChild(todoCard);
+    }
+
+}
+
 // return condition for data toshow in todo card base on page state we're in
 import { getState } from "./pageState.js";
-import { isToday, isWithinInterval, subDays, addDays, endOfDay } from 'date-fns';
+import { isToday, isWithinInterval, addDays, endOfDay } from 'date-fns';
 function checkCon(data) {
     const project = data["inputProject"];
     const dueDate = data["inputDueDate"];
@@ -29,7 +39,7 @@ function checkCon(data) {
         case "__Today": return isToday(dueDate);
         case "__Week":
             return isWithinInterval(dueDate, {
-                start: subDays(new Date(), 1),
+                start: addDays(new Date(), -1),
                 end: addDays(new Date(), 6)
             });
         default: return (project === getState());
@@ -78,7 +88,7 @@ function createToDoCard(data) {
     const detailBtn = createElement("button", "detailBtn");
     detailBtn.textContent = "Details";
     detailBtn.addEventListener("click", () => {
-        alertDetail(title,id);
+        alertDetail(title, id);
     })
     // show dueDate
     const showDueDate = createElement("div", "showDate");
@@ -88,7 +98,7 @@ function createToDoCard(data) {
     const editIcon = createSVG("square-edit-outline", "M5,3C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19H5V5H12V3H5M17.78,4C17.61,4 17.43,4.07 17.3,4.2L16.08,5.41L18.58,7.91L19.8,6.7C20.06,6.44 20.06,6 19.8,5.75L18.25,4.2C18.12,4.07 17.95,4 17.78,4M15.37,6.12L8,13.5V16H10.5L17.87,8.62L15.37,6.12Z");
     editBtn.appendChild(editIcon);
     editBtn.addEventListener("click", () => {
-        alertEdit(title,id);
+        alertEdit(title, id);
     })
 
     // delete button when click remove card and remove data

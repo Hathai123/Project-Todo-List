@@ -15,7 +15,7 @@ export function editToDo(dataID) {
         Title: data["inputTitle"],
         Detail: data["inputDetail"],
         Project: data["inputProject"],
-        DueDate: formatDate(data["inputDueDate"]),
+        DueDate: data["inputDueDate"],
         Priority: data["inputPriority"]
     }
     const inputID = document.getElementById("inputID");
@@ -37,9 +37,7 @@ export function editToDo(dataID) {
     inputPriority.checked = true;
 }
 
-function formatDate(date) {
-    return format(new Date(date), 'yyyy-MM-dd');
-}
+
 
 export function editProject(project) {
     const inputID = document.getElementById("inputID");

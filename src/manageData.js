@@ -1,6 +1,9 @@
 // manageData.js
-import { addDays } from 'date-fns';
+import { addDays,format } from 'date-fns';
 const today = new Date();
+function formatDate(date) {
+    return format(new Date(date), 'yyyy-MM-dd');
+}
 
 // example data
 let todoList = [
@@ -9,7 +12,7 @@ let todoList = [
         "inputTitle": "summary project",
         "inputDetail": "",
         "inputProject": "work",
-        "inputDueDate": today,
+        "inputDueDate": formatDate(today),
         "inputPriority": "High",
         "isActive": false
     },
@@ -18,7 +21,7 @@ let todoList = [
         "inputTitle": "Buy Eggs",
         "inputDetail": "1 pack",
         "inputProject": "",
-        "inputDueDate": addDays(today, 1),
+        "inputDueDate": formatDate(addDays(today, 1)),
         "inputPriority": "Medium",
         "isActive": true
     },
@@ -27,7 +30,7 @@ let todoList = [
         "inputTitle": "Jogging",
         "inputDetail": "",
         "inputProject": "excercise",
-        "inputDueDate": addDays(today, -3),
+        "inputDueDate": formatDate(addDays(today, -3)),
         "inputPriority": "Low",
         "isActive": true
     }
@@ -91,14 +94,15 @@ export function addData(form) {
         case "formNote": addNote(form); break;
     }
 }
-//  add new data to toDoList
+//  add new data to toDoList + create 1 todo card
+import { createOneToDo } from './todoCard.js';
 function addToDo(form) {
     const formData = new FormData(form);
     const dataObj = Object.fromEntries(formData);
     dataObj.inputID = crypto.randomUUID();
     dataObj.isActive = true;
     todoList.push(dataObj);
-    console.log(todoList);
+    createOneToDo(dataObj);
 }
 //  add new data to projectList
 function addProject(form) {
