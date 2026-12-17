@@ -4,25 +4,25 @@ import { changeStatePage } from "./pageState.js";
 
 // Home : show all todo
 const onHome = changeStatePage("__Home",createToDoList);
-const navHome = document.getElementById("navHome")
+const navHome = document.getElementById("navHome");
 navHome.addEventListener("click", onHome);
 onHome();
 
 // Today : show todo that due today
 const onToday = changeStatePage("__Today",createToDoList);
-const navToday = document.getElementById("navToday")
+const navToday = document.getElementById("navToday");
 navToday.addEventListener("click", onToday);
 
 // Week : show todo that will due in 7 day
 const onWeek = changeStatePage("__Week",createToDoList);
-const navWeek = document.getElementById("navWeek")
+const navWeek = document.getElementById("navWeek");
 navWeek.addEventListener("click", onWeek);
 
 
 // Notes : show all notes
 import { notePage } from "./notePage.js";
 const onNotes = changeStatePage("__Note",notePage);
-const navNotes = document.getElementById("navNotes")
+const navNotes = document.getElementById("navNotes");
 navNotes.addEventListener("click", onNotes);
 
 // Add button : when click alert input form

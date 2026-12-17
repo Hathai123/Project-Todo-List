@@ -2,7 +2,7 @@
 #noteList {
     max-width: 80vw;
     margin: auto;
-    columns: 3 280px;
+    columns: 2 280px;
     column-gap: 20px;
 }
 

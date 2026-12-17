@@ -160,6 +160,7 @@ export function formNote() {
 import { addToDo, addProject, addNote } from "../manageData.js";
 import { createOneToDo } from '../todoCard.js';
 import { projectOnNav } from "../navProjectName.js";
+import { createOneNote } from "../notePage.js";
 function submitForm(form) {
     const formData = new FormData(form);
     const dataObj = Object.fromEntries(formData);
@@ -180,6 +181,7 @@ function submitForm(form) {
                 break;
             case "formNote":
                 addNote(dataObj);
+                createOneNote(dataObj);
                 break;
         }
     }
