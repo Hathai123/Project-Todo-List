@@ -86,45 +86,19 @@ function findObjectByID(arr, id) {
     return arr[index];
 }
 
-// check form and add to their respective form
-export function addData(form) {
-    switch (form.name) {
-        case "formToDo": addToDo(form); break;
-        case "formProject": addProject(form); break;
-        case "formNote": addNote(form); break;
-    }
-}
 //  add new data to toDoList + create 1 todo card
-import { createOneToDo } from './todoCard.js';
-function addToDo(form) {
-    const formData = new FormData(form);
-    const dataObj = Object.fromEntries(formData);
+export function addToDo(dataObj) {
     dataObj.inputID = crypto.randomUUID();
     dataObj.isActive = true;
     todoList.push(dataObj);
-    createOneToDo(dataObj);
 }
 //  add new data to projectList
-function addProject(form) {
-    const formData = new FormData(form);
-    const dataObj = Object.fromEntries(formData);
+export function addProject(dataObj) {
     projectList.push(dataObj.inputTitle);
     console.log(projectList);
 }
 //  add new data to noteList
-function addNote(form) {
-    const formData = new FormData(form);
-    const dataObj = Object.fromEntries(formData);
+export function addNote(dataObj) {
     dataObj.inputID = crypto.randomUUID();
     noteList.push(dataObj);
-    console.log(noteList);
-}
-
-// check form and add to their respective form
-export function editData(form) {
-    switch (form.name) {
-        case "formToDo": editToDo(form); break;
-        case "formProject": editProject(form); break;
-        case "formNote": editNote(form); break;
-    }
 }

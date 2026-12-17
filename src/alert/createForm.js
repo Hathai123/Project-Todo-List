@@ -108,7 +108,6 @@ function closeAlert() {
     clearContent(forAlert);
 }
 
-import { addData } from "../manageData.js";
 // form input todo
 export function formTodo(id) {
     const form = document.createElement("form");
@@ -155,14 +154,34 @@ export function formNote() {
     })
     return form;
 };
+
 // when submit data if inputId have value mean edit if not mean add new data
+// when addData display new data on page
+import { addToDo, addProject, addNote } from "../manageData.js";
+import { createOneToDo } from '../todoCard.js';
+import { projectOnNav } from "../navProjectName.js";
 function submitForm(form) {
-    const inputID = form["inputID"].value;
-    if (inputID) {
+    const formData = new FormData(form);
+    const dataObj = Object.fromEntries(formData);
+    if (dataObj.inputID) {
         editData(form);
     }
     else {
-        addData(form);
+        switch (form.name) {
+            case "formToDo":
+                addToDo(dataObj);
+                createOneToDo(dataObj);
+                break;
+            case "formProject":
+                addProject(dataObj);
+                const project = dataObj.inputTitle;
+                projectOnNav(project);
+                document.getElementById(project).click();
+                break;
+            case "formNote":
+                addNote(dataObj);
+                break;
+        }
     }
     form.reset();
     closeAlert();

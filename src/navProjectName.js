@@ -6,6 +6,7 @@ const showProjectName = document.getElementById("showProjectName");
 export function projectOnNav(project){
     const li = document.createElement("li");
     const a = document.createElement("a");
+    a.id = project;
     a.textContent = project;
     const onProject = changeStatePage(project,projectPage);
     a.addEventListener("click",onProject);
