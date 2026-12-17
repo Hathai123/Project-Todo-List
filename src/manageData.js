@@ -1,5 +1,5 @@
 // manageData.js
-import { addDays,format } from 'date-fns';
+import { addDays, format } from 'date-fns';
 const today = new Date();
 function formatDate(date) {
     return format(new Date(date), 'yyyy-MM-dd');
@@ -8,7 +8,7 @@ function formatDate(date) {
 // example data
 let todoList = [
     {
-        "inputID": "example1",
+        "inputID": "___example1",
         "inputTitle": "summary project",
         "inputDetail": "",
         "inputProject": "work",
@@ -17,7 +17,7 @@ let todoList = [
         "isActive": false
     },
     {
-        "inputID": "example2",
+        "inputID": "___example2",
         "inputTitle": "Buy Eggs",
         "inputDetail": "1 pack",
         "inputProject": "",
@@ -26,7 +26,7 @@ let todoList = [
         "isActive": true
     },
     {
-        "inputID": "example3",
+        "inputID": "___example3",
         "inputTitle": "Jogging",
         "inputDetail": "",
         "inputProject": "excercise",
@@ -38,12 +38,12 @@ let todoList = [
 let projectList = ["work", "excercise"];
 let noteList = [
     {
-        "inputID": "n1",
+        "inputID": "___n1",
         "inputTitle": "Shopping List",
         "inputDetail": "-milk\n-butter\n-meat"
     },
     {
-        "inputID": "n2",
+        "inputID": "___n2",
         "inputTitle": "Lunch",
         "inputDetail": "pasta 2"
     }
@@ -82,8 +82,12 @@ export function getToDoByID(id) {
 }
 
 function findObjectByID(arr, id) {
-    const index = arr.findIndex((obj) => obj["inputID"] === id);
+    const index = findIndexOfObject(arr, id);
     return arr[index];
+}
+
+function findIndexOfObject(arr, id) {
+    return arr.findIndex((obj) => obj["inputID"] === id);
 }
 
 //  add new data to toDoList + create 1 todo card
@@ -101,4 +105,20 @@ export function addProject(dataObj) {
 export function addNote(dataObj) {
     dataObj.inputID = crypto.randomUUID();
     noteList.push(dataObj);
+}
+
+export function deleteToDo(id) {
+    const index = findIndexOfObject(todoList, id);
+    todoList.splice(index, 1);
+}
+
+export function deleteProject(project) {
+    const index = projectList.indexOf(project);
+    projectList.splice(index, 1);
+    console.log(projectList);
+}
+
+export function deleteNote(id) {
+    const index = findIndexOfObject(noteList, id);
+    noteList.splice(index, 1);
 }
