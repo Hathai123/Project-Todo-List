@@ -3,13 +3,12 @@ import { clearContent } from "../setContent.js";
 import { loopAddActiveMechanic } from "../setActiveNav.js";
 
 // nav
-const navList = [
-    { id: "navToDo", content: "To Do", display: theForm.formTodo() },
-    { id: "navProject", content: "Project", display: theForm.formProject() },
-    { id: "navNote", content: "Note", display: theForm.formNote() }
-];
-
 export default function navForm(content) {
+    const navList = [
+        { id: "navToDo", content: "To Do", display: theForm.formTodo() },
+        { id: "navProject", content: "Project", display: theForm.formProject() },
+        { id: "navNote", content: "Note", display: theForm.formNote() }
+    ];
     const nav = document.createElement("nav");
     const ul = document.createElement("ul");
     for (let i = 0; i < navList.length; i++) {
