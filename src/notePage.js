@@ -1,6 +1,7 @@
 import "./notePage.css";
 import { createElement } from "./setContent.js";
 import { getNoteList } from "./manageData.js";
+import { deleteNote } from "./manageData.js";
 
 export function notePage() {
     const content = document.getElementById("content");
@@ -33,6 +34,10 @@ function createNote(data) {
     note.id = id;
     const closeBtn = createElement("button", "closeBtn");
     closeBtn.textContent = "×";
+    closeBtn.addEventListener("click", () => {
+        deleteNote(id);
+        note.parentNode.removeChild(note);
+    })
     const noteTitle = createElement("div", "title");
     noteTitle.innerText = title;
     noteTitle.contentEditable = true;
