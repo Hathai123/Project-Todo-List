@@ -10,7 +10,7 @@ let todoList = [
         "inputID": crypto.randomUUID(),
         "inputTitle": "summary project",
         "inputDetail": "",
-        "inputProject": "work",
+        "inputProject": "Work",
         "inputDueDate": formatDate(today),
         "inputPriority": "High",
         "isActive": false
@@ -28,13 +28,13 @@ let todoList = [
         "inputID": crypto.randomUUID(),
         "inputTitle": "Jogging",
         "inputDetail": "",
-        "inputProject": "excercise",
+        "inputProject": "Exercise",
         "inputDueDate": formatDate(addDays(today, -3)),
         "inputPriority": "Low",
         "isActive": true
     }
 ];
-let projectList = ["work", "excercise"];
+let projectList = ["Work", "Exercise"];
 let noteList = [
     {
         "inputID": crypto.randomUUID(),
@@ -49,29 +49,29 @@ let noteList = [
 ];
 
 // when no localStorage add exampleData to localStorage
-if (storageAvailable("localStorage")) {
-    if (localStorage.getItem("todoList")) {
-        todoList = JSON.parse(localStorage.getItem("todoList"));
-    }
-    else {
-        localStorage.setItem("todoList", JSON.stringify(todoList));
-    }
-    if (localStorage.getItem("projectList")) {
-        projectList = JSON.parse(localStorage.getItem("projectList"));
-    }
-    else {
-        localStorage.setItem("projectList", JSON.stringify(projectList));
-    }
-    if (localStorage.getItem("noteList")) {
-        noteList = JSON.parse(localStorage.getItem("noteList"));
-    }
-    else {
-        localStorage.setItem("noteList", JSON.stringify(noteList));
-    }
-} else {
-    // Too bad, no localStorage for us
-    alert("No LocalStorage, Feature not Working");
-}
+// if (storageAvailable("localStorage")) {
+//     if (localStorage.getItem("todoList")) {
+//         todoList = JSON.parse(localStorage.getItem("todoList"));
+//     }
+//     else {
+//         localStorage.setItem("todoList", JSON.stringify(todoList));
+//     }
+//     if (localStorage.getItem("projectList")) {
+//         projectList = JSON.parse(localStorage.getItem("projectList"));
+//     }
+//     else {
+//         localStorage.setItem("projectList", JSON.stringify(projectList));
+//     }
+//     if (localStorage.getItem("noteList")) {
+//         noteList = JSON.parse(localStorage.getItem("noteList"));
+//     }
+//     else {
+//         localStorage.setItem("noteList", JSON.stringify(noteList));
+//     }
+// } else {
+//     // Too bad, no localStorage for us
+//     alert("No LocalStorage, Feature not Working");
+// }
 
 // todoData contain function use to interact with all todoList
 export const todoData = (function () {
@@ -80,7 +80,8 @@ export const todoData = (function () {
         return arr.sort(compareDuedate);
     };
     function getByID(id) {
-        return findObjectByID(todoList, id);
+        const index = findIndexOfObject(todoList, id);
+        return todoList[index];
     };
     function add(dataObj) {
         dataObj.inputID = crypto.randomUUID();
@@ -93,7 +94,11 @@ export const todoData = (function () {
         todoList.splice(index, 1);
         updateLocalStorage();
     };
-    function edit() {
+    function edit(dataObj) {
+        const index = findIndexOfObject(todoList, dataObj.inputID);
+        const activeStatus = todoList[index].isActive;
+        todoList[index] = dataObj;
+        todoList[index].isActive = activeStatus;
     };
     const updateLocalStorage = function(){
         localStorage.setItem("todoList", JSON.stringify(todoList));
@@ -115,7 +120,11 @@ export const projectData = (function () {
         projectList.splice(index, 1);
         updateLocalStorage();
     };
-    function edit() {
+    function edit(dataObj) {
+        const oldName = dataObj.inputID;
+        const newName = dataObj.inputTitle;
+        const index = projectList.indexOf(oldName);
+        projectList[index] = newName;
     };
     const updateLocalStorage = function(){
         localStorage.setItem("projectList", JSON.stringify(projectList));
@@ -162,10 +171,6 @@ function compareDuedate(a, b) {
     return 0;
 }
 
-function findObjectByID(arr, id) {
-    const index = findIndexOfObject(arr, id);
-    return arr[index];
-}
 
 function findIndexOfObject(arr, id) {
     return arr.findIndex((obj) => obj["inputID"] === id);

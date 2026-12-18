@@ -4,7 +4,7 @@ let state = "";
 const getState = () => state;
 const setState = (value) => { state = String(value) };
 
-export { getState, setState };
+export const pageState = { getState, setState };
 
 export function changeStatePage(state,pageContent) {
     return function returnedFunction() {

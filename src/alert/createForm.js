@@ -2,9 +2,10 @@
 import "./formInput.css";
 import { clearContent } from "../setContent.js";
 import { todoData, projectData, noteData } from "../manageData.js";
-import { createOneToDo } from '../todoCard.js';
+import { createOneToDo, createToDoCard } from '../todoCard.js';
 import { projectOnNav } from "../navProjectName.js";
 import { createOneNote } from "../notePage.js";
+import { pageState } from "../pageState.js";
 
 // form
 function inputID() {
@@ -162,7 +163,27 @@ function submitForm(form) {
     const formData = new FormData(form);
     const dataObj = Object.fromEntries(formData);
     if (dataObj.inputID) {
-        editData(form);
+        switch (form.name) {
+            case "formToDo":
+                todoData.edit(dataObj);
+                // create new todo card then replace the old one
+                const newToDo = createToDoCard(todoData.getByID(dataObj.inputID));
+                const oldToDo = document.getElementById(dataObj.inputID);
+                oldToDo.parentNode.replaceChild(newToDo,oldToDo);
+                break;
+            case "formProject":
+                projectData.edit(dataObj);
+                // change project's name on nav
+                const projectLink = document.getElementById("showProjectName").querySelector("#" + dataObj.inputID);
+                projectLink.id = dataObj.inputTitle;
+                projectLink.textContent = dataObj.inputTitle;
+                // change project's name on project's page
+                const projectName = document.querySelector(".projectName>span");
+                projectName.textContent = dataObj.inputTitle;
+                // change pageState's name to match present
+                pageState.setState(dataObj.inputTitle);
+                break;
+        }
     }
     else {
         switch (form.name) {
@@ -193,7 +214,7 @@ function validateProjectForm(oldName, newName) {
     if (newName.startsWith("__")) {
         alert("Can't start project's name with __");
         return false;
-    } else if (projectList.includes(newName)) {
+    } else if (projectList.includes(newName) && oldName !== newName) {
         alert("Already have " + newName);
         return false;
     } else

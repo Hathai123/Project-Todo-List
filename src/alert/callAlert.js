@@ -52,7 +52,7 @@ import { editProject } from "./editForm.js";
 export function alertEditProject(project) {
     const alertBox = createElement("div", "alertBox");
     const alertContent = createElement("div", "alertContent");
-    alertContent.appendChild(createHeader("Change project's name", alertBox));
+    alertContent.appendChild(createHeader(`Change ${project}'s name`, alertBox));
     const inputContent = document.createElement("div");
     inputContent.className = "inputContent";
     inputContent.appendChild(formProject());

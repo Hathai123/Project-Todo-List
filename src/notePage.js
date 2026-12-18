@@ -1,7 +1,7 @@
 import "./notePage.css";
 import { createElement } from "./setContent.js";
 import { noteData } from "./manageData.js";
-import { getState } from "./pageState.js";
+import { pageState } from "./pageState.js";
 
 export function notePage() {
     const content = document.getElementById("content");
@@ -17,7 +17,7 @@ export function notePage() {
 
 // only add note when on note page
 export function createOneNote(data) {
-    if (getState() === "__Note") {
+    if (pageState.getState() === "__Note") {
         const noteList = document.getElementById("noteList");
         const note = createNote(data);
         noteList.appendChild(note);

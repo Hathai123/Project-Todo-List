@@ -1,4 +1,4 @@
-import { getState } from "./pageState.js";
+import { pageState } from "./pageState.js";
 import { createToDoList } from "./todoCard.js";
 import { createElement, createSVG } from "./setContent.js";
 import { alertEditProject } from "./alert/callAlert.js";
@@ -6,7 +6,7 @@ import { projectData } from "./manageData.js";
 
 export function projectPage() {
     const content = document.getElementById("content");
-    const project = getState();
+    const project = pageState.getState();
     // add project name as header
     const projectName = createElement("div", "projectName");
     const span = document.createElement("span");
@@ -17,7 +17,7 @@ export function projectPage() {
     const editIcon = createSVG("pencil", "M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z");
     editBtn.appendChild(editIcon);
     editBtn.addEventListener("click", () => {
-        alertEditProject(project);
+        alertEditProject(pageState.getState());
     })
     projectName.appendChild(editBtn);
     content.appendChild(projectName);
@@ -40,7 +40,7 @@ function emptyContent(project) {
         projectData.remove(project);
         document.getElementById("navHome").click();
         const projectLink = document.getElementById("showProjectName").querySelector("#" + project);
-        projectLink.parentNode.removeChild(projectLink);
+        projectLink.parentNode.parentNode.removeChild(projectLink.parentNode);
 
     })
     emptyProject.append(h3, p, button);
