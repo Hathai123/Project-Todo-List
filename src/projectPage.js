@@ -24,13 +24,10 @@ export function projectPage() {
     // add todo card
     createToDoList();
     // if no activity show empty content
-    const todoList = document.getElementById("todoList");
-    if(!todoList.firstChild) {
-        content.appendChild(emptyContent(project));
-    }
+    content.appendChild(emptyContent(project));
 }
 
-function emptyContent(project){
+function emptyContent(project) {
     const emptyProject = document.createElement("div");
     emptyProject.id = "emptyProject";
     const h3 = document.createElement("h3");
@@ -39,13 +36,13 @@ function emptyContent(project){
     p.textContent = "Create a new to-do item or delete project.";
     const button = document.createElement("button");
     button.textContent = "Delete Project";
-    button.addEventListener("click",()=>{
+    button.addEventListener("click", () => {
         deleteProject(project);
         document.getElementById("navHome").click();
         const projectLink = document.getElementById(project).parentNode;
         projectLink.parentNode.removeChild(projectLink);
-        
+
     })
-    emptyProject.append(h3,p,button);
+    emptyProject.append(h3, p, button);
     return emptyProject;
 }

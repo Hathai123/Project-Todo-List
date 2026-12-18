@@ -37,6 +37,10 @@ header {
     font-size: 36px;
 }
 
+a:not(.active){
+    cursor: pointer;
+}
+
 
 /* nav */
 nav {
@@ -122,20 +126,20 @@ li>a{
     opacity: 40%;
 }
 
+/* set css ro show only when todoList empty show delete project button */
 #emptyProject{
     font-size: 30px;
     line-height: 1.5;
     text-align: center;
+    display: none;
+}
+#todoList:empty~#emptyProject{
+    display:block;
 }
 
 #emptyProject button {
     font-size: 24px;
     margin-top: 20px;
     padding: 10px;
-    cursor: pointer;
-
-}
-
-a:not(.active){
     cursor: pointer;
 }
