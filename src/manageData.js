@@ -7,7 +7,7 @@ function formatDate(date) {
 }
 let todoList = [
     {
-        "inputID": "___example1",
+        "inputID": crypto.randomUUID(),
         "inputTitle": "summary project",
         "inputDetail": "",
         "inputProject": "work",
@@ -16,7 +16,7 @@ let todoList = [
         "isActive": false
     },
     {
-        "inputID": "___example2",
+        "inputID": crypto.randomUUID(),
         "inputTitle": "Buy Eggs",
         "inputDetail": "1 pack",
         "inputProject": "",
@@ -25,7 +25,7 @@ let todoList = [
         "isActive": true
     },
     {
-        "inputID": "___example3",
+        "inputID": crypto.randomUUID(),
         "inputTitle": "Jogging",
         "inputDetail": "",
         "inputProject": "excercise",
@@ -37,12 +37,12 @@ let todoList = [
 let projectList = ["work", "excercise"];
 let noteList = [
     {
-        "inputID": "___n1",
+        "inputID": crypto.randomUUID(),
         "inputTitle": "Shopping List",
         "inputDetail": "-milk\n-butter\n-meat"
     },
     {
-        "inputID": "___n2",
+        "inputID": crypto.randomUUID(),
         "inputTitle": "Lunch",
         "inputDetail": "pasta 2"
     }
@@ -86,13 +86,18 @@ export const todoData = (function () {
         dataObj.inputID = crypto.randomUUID();
         dataObj.isActive = true;
         todoList.push(dataObj);
+        updateLocalStorage();
     };
     function remove(id) {
         const index = findIndexOfObject(todoList, id);
         todoList.splice(index, 1);
+        updateLocalStorage();
     };
     function edit() {
     };
+    const updateLocalStorage = function(){
+        localStorage.setItem("todoList", JSON.stringify(todoList));
+    }
     return { getList, getByID, add, remove, edit };
 })();
 
@@ -103,13 +108,18 @@ export const projectData = (function () {
     };
     function add(project) {
         projectList.push(project);
+        updateLocalStorage();
     };
     function remove(project) {
         const index = projectList.indexOf(project);
         projectList.splice(index, 1);
+        updateLocalStorage();
     };
     function edit() {
     };
+    const updateLocalStorage = function(){
+        localStorage.setItem("projectList", JSON.stringify(projectList));
+    }
     return { getList, add, remove, edit };
 })();
 
@@ -121,13 +131,18 @@ export const noteData = (function () {
     function add(dataObj) {
         dataObj.inputID = crypto.randomUUID();
         noteList.push(dataObj);
+        updateLocalStorage();
     };
     function remove(id) {
         const index = findIndexOfObject(noteList, id);
         noteList.splice(index, 1);
+        updateLocalStorage();
     }
     function edit() {
     };
+    const updateLocalStorage = function(){
+        localStorage.setItem("noteList", JSON.stringify(noteList));
+    }
     return { getList, add, remove, edit };
 })();
 
