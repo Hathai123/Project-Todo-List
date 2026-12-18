@@ -39,7 +39,7 @@ function emptyContent(project) {
     button.addEventListener("click", () => {
         projectData.remove(project);
         document.getElementById("navHome").click();
-        const projectLink = document.getElementById(project).parentNode;
+        const projectLink = document.getElementById("showProjectName").querySelector("#" + project);
         projectLink.parentNode.removeChild(projectLink);
 
     })
