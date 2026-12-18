@@ -1,5 +1,5 @@
 import "./todoCard.css";
-import { getToDoList,deleteToDo } from "./manageData.js";
+import { todoData } from "./manageData.js";
 import { createElement, createSVG } from "./setContent.js";
 import { format, isPast } from 'date-fns';
 
@@ -9,7 +9,7 @@ export function createToDoList() {
     const content = document.getElementById("content");
     const todoList = document.createElement("div");
     todoList.id = "todoList";
-    for (let data of getToDoList()) {
+    for (let data of todoData.getList()) {
         if (checkCon(data)) {
             const todoCard = createToDoCard(data);
             todoList.appendChild(todoCard);
@@ -106,7 +106,7 @@ function createToDoCard(data) {
     const delIcon = createSVG("trash-can-outline", "M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z");
     delBtn.appendChild(delIcon);
     delBtn.addEventListener("click", () => {
-        deleteToDo(id);
+        todoData.remove(id);
         todoCard.parentNode.removeChild(todoCard);
     })
 

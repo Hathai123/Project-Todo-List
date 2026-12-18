@@ -1,6 +1,5 @@
 // this script add the value from data to input form
-import { getToDoByID } from "../manageData.js";
-import { format } from 'date-fns';
+import { todoData } from "../manageData.js";
 
 // const inputID = document.getElementById("inputID");
 // const inputTitle = document.getElementById("inputTitle");
@@ -10,7 +9,7 @@ import { format } from 'date-fns';
 // const inputPriority = document.getElementById("inputPriority");
 
 export function editToDo(dataID) {
-    const data = getToDoByID(dataID);
+    const data = todoData.getByID(dataID);
     const content = {
         Title: data["inputTitle"],
         Detail: data["inputDetail"],

@@ -1,13 +1,13 @@
 import "./notePage.css";
 import { createElement } from "./setContent.js";
-import { getNoteList } from "./manageData.js";
-import { deleteNote } from "./manageData.js";
+import { noteData } from "./manageData.js";
+import { getState } from "./pageState.js";
 
 export function notePage() {
     const content = document.getElementById("content");
     const noteList = document.createElement("div");
     noteList.id = "noteList";
-    for (let data of getNoteList()) {
+    for (let data of noteData.getList()) {
         const note = createNote(data);
         noteList.appendChild(note);
     }
@@ -16,7 +16,6 @@ export function notePage() {
 }
 
 // only add note when on note page
-import { getState } from "./pageState.js";
 export function createOneNote(data) {
     if (getState() === "__Note") {
         const noteList = document.getElementById("noteList");
@@ -35,7 +34,7 @@ function createNote(data) {
     const closeBtn = createElement("button", "closeBtn");
     closeBtn.textContent = "×";
     closeBtn.addEventListener("click", () => {
-        deleteNote(id);
+        noteData.remove(id);
         note.parentNode.removeChild(note);
     })
     const noteTitle = createElement("div", "title");

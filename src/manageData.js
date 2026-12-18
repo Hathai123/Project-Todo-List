@@ -1,11 +1,10 @@
 // manageData.js
+// example data
 import { addDays, format } from 'date-fns';
 const today = new Date();
 function formatDate(date) {
     return format(new Date(date), 'yyyy-MM-dd');
 }
-
-// example data
 let todoList = [
     {
         "inputID": "___example1",
@@ -49,11 +48,95 @@ let noteList = [
     }
 ];
 
-// sent all todo in sort by duedate
-export function getToDoList() {
-    const arr = makeCopy(todoList);
-    return arr.sort(compareDuedate);
+// when no localStorage add exampleData to localStorage
+if (storageAvailable("localStorage")) {
+    if (localStorage.getItem("todoList")) {
+        todoList = JSON.parse(localStorage.getItem("todoList"));
+    }
+    else {
+        localStorage.setItem("todoList", JSON.stringify(todoList));
+    }
+    if (localStorage.getItem("projectList")) {
+        projectList = JSON.parse(localStorage.getItem("projectList"));
+    }
+    else {
+        localStorage.setItem("projectList", JSON.stringify(projectList));
+    }
+    if (localStorage.getItem("noteList")) {
+        noteList = JSON.parse(localStorage.getItem("noteList"));
+    }
+    else {
+        localStorage.setItem("noteList", JSON.stringify(noteList));
+    }
+} else {
+    // Too bad, no localStorage for us
+    alert("No LocalStorage, Feature not Working");
 }
+
+// todoData contain function use to interact with all todoList
+export const todoData = (function () {
+    function getList() {
+        const arr = makeCopy(todoList);
+        return arr.sort(compareDuedate);
+    };
+    function getByID(id) {
+        return findObjectByID(todoList, id);
+    };
+    function add(dataObj) {
+        dataObj.inputID = crypto.randomUUID();
+        dataObj.isActive = true;
+        todoList.push(dataObj);
+    };
+    function remove(id) {
+        const index = findIndexOfObject(todoList, id);
+        todoList.splice(index, 1);
+    };
+    function edit() {
+    };
+    return { getList, getByID, add, remove, edit };
+})();
+
+// projectData contain function use to interact with all projectList
+export const projectData = (function () {
+    function getList() {
+        return makeCopy(projectList);
+    };
+    function add(project) {
+        projectList.push(project);
+    };
+    function remove(project) {
+        const index = projectList.indexOf(project);
+        projectList.splice(index, 1);
+    };
+    function edit() {
+    };
+    return { getList, add, remove, edit };
+})();
+
+// noteData contain function use to interact with all noteList
+export const noteData = (function () {
+    function getList() {
+        return makeCopy(noteList);
+    };
+    function add(dataObj) {
+        dataObj.inputID = crypto.randomUUID();
+        noteList.push(dataObj);
+    };
+    function remove(id) {
+        const index = findIndexOfObject(noteList, id);
+        noteList.splice(index, 1);
+    }
+    function edit() {
+    };
+    return { getList, add, remove, edit };
+})();
+
+
+// send the copy array so the data stay private
+function makeCopy(arr) {
+    return arr.map((x) => x);
+}
+// data send by todoList sort by dueDate
 function compareDuedate(a, b) {
     if (a.inputDueDate < b.inputDueDate) {
         return -1;
@@ -62,23 +145,6 @@ function compareDuedate(a, b) {
         return 1;
     }
     return 0;
-}
-
-// sent all project name
-export function getProjectList() {
-    return makeCopy(projectList);
-}
-
-export function getNoteList() {
-    return makeCopy(noteList);
-}
-
-function makeCopy(arr) {
-    return arr.map((x) => x);
-}
-
-export function getToDoByID(id) {
-    return findObjectByID(todoList, id);
 }
 
 function findObjectByID(arr, id) {
@@ -90,34 +156,22 @@ function findIndexOfObject(arr, id) {
     return arr.findIndex((obj) => obj["inputID"] === id);
 }
 
-//  add new data to toDoList + create 1 todo card
-export function addToDo(dataObj) {
-    dataObj.inputID = crypto.randomUUID();
-    dataObj.isActive = true;
-    todoList.push(dataObj);
-}
-//  add new data to projectList
-export function addProject(dataObj) {
-    projectList.push(dataObj.inputTitle);
-    console.log(projectList);
-}
-//  add new data to noteList
-export function addNote(dataObj) {
-    dataObj.inputID = crypto.randomUUID();
-    noteList.push(dataObj);
-}
-
-export function deleteToDo(id) {
-    const index = findIndexOfObject(todoList, id);
-    todoList.splice(index, 1);
-}
-
-export function deleteProject(project) {
-    const index = projectList.indexOf(project);
-    projectList.splice(index, 1);
-}
-
-export function deleteNote(id) {
-    const index = findIndexOfObject(noteList, id);
-    noteList.splice(index, 1);
+// function that detects whether localStorage is both supported and available:
+function storageAvailable(type) {
+    let storage;
+    try {
+        storage = window[type];
+        const x = "__storage_test__";
+        storage.setItem(x, x);
+        storage.removeItem(x);
+        return true;
+    } catch (e) {
+        return (
+            e instanceof DOMException &&
+            e.name === "QuotaExceededError" &&
+            // acknowledge QuotaExceededError only if there's something already stored
+            storage &&
+            storage.length !== 0
+        );
+    }
 }

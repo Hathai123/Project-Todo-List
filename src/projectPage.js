@@ -2,7 +2,7 @@ import { getState } from "./pageState.js";
 import { createToDoList } from "./todoCard.js";
 import { createElement, createSVG } from "./setContent.js";
 import { alertEditProject } from "./alert/callAlert.js";
-import { deleteProject } from "./manageData.js";
+import { projectData } from "./manageData.js";
 
 export function projectPage() {
     const content = document.getElementById("content");
@@ -37,7 +37,7 @@ function emptyContent(project) {
     const button = document.createElement("button");
     button.textContent = "Delete Project";
     button.addEventListener("click", () => {
-        deleteProject(project);
+        projectData.remove(project);
         document.getElementById("navHome").click();
         const projectLink = document.getElementById(project).parentNode;
         projectLink.parentNode.removeChild(projectLink);

@@ -1,10 +1,10 @@
 import { createElement } from "../setContent.js";
-import { getToDoByID } from "../manageData.js";
+import { todoData } from "../manageData.js";
 import { format } from 'date-fns';
 
 export default function detailContent(dataID) {
     // create object with data use in detail alert
-    const data = getToDoByID(dataID);
+    const data = todoData.getByID(dataID);
     const content = {
         Title: data["inputTitle"],
         Detail: data["inputDetail"],

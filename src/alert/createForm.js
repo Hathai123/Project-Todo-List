@@ -1,6 +1,10 @@
 // this script make input form for alert
 import "./formInput.css";
 import { clearContent } from "../setContent.js";
+import { todoData, projectData, noteData } from "../manageData.js";
+import { createOneToDo } from '../todoCard.js';
+import { projectOnNav } from "../navProjectName.js";
+import { createOneNote } from "../notePage.js";
 
 // form
 function inputID() {
@@ -36,7 +40,6 @@ function inputDueDate() {
     return dueDateSection;
 };
 
-import { getProjectList } from "../manageData.js";
 function inputProject() {
     const projectSection = document.createElement("div");
     const inputProject = document.createElement("select");
@@ -46,7 +49,7 @@ function inputProject() {
     projectSection.appendChild(labelProject);
     projectSection.appendChild(inputProject);
     inputProject.options[0] = new Option("---None---", "");
-    const projectList = getProjectList();
+    const projectList = projectData.getList();
     for (let val of projectList) {
         inputProject.options[inputProject.options.length] = new Option(val, val);
     }
@@ -151,10 +154,6 @@ export function formNote() {
 
 // when submit data if inputId have value mean edit if not mean add new data
 // when addData display new data on page
-import { addToDo, addProject, addNote } from "../manageData.js";
-import { createOneToDo } from '../todoCard.js';
-import { projectOnNav } from "../navProjectName.js";
-import { createOneNote } from "../notePage.js";
 function submitForm(form) {
     const formData = new FormData(form);
     const dataObj = Object.fromEntries(formData);
@@ -164,17 +163,17 @@ function submitForm(form) {
     else {
         switch (form.name) {
             case "formToDo":
-                addToDo(dataObj);
+                todoData.add(dataObj);
                 createOneToDo(dataObj);
                 break;
             case "formProject":
-                addProject(dataObj);
                 const project = dataObj.inputTitle;
+                projectData.add(project);
                 projectOnNav(project);
                 document.getElementById(project).click();
                 break;
             case "formNote":
-                addNote(dataObj);
+                noteData.add(dataObj);
                 createOneNote(dataObj);
                 break;
         }
