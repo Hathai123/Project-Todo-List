@@ -115,7 +115,6 @@ export function deleteToDo(id) {
 export function deleteProject(project) {
     const index = projectList.indexOf(project);
     projectList.splice(index, 1);
-    console.log(projectList);
 }
 
 export function deleteNote(id) {

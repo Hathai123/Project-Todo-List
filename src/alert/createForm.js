@@ -45,16 +45,10 @@ function inputProject() {
     const labelProject = createLabel("inputProject", "Project : ");
     projectSection.appendChild(labelProject);
     projectSection.appendChild(inputProject);
-    const defaultOption = document.createElement("option");
-    defaultOption.textContent = "---None---"
-    defaultOption.value = "";
-    inputProject.appendChild(defaultOption);
+    inputProject.options[0] = new Option("---None---", "");
     const projectList = getProjectList();
-    for (let i = 0; i < projectList.length; i++) {
-        const option = document.createElement("option");
-        option.textContent = projectList[i];
-        option.value = projectList[i];
-        inputProject.appendChild(option);
+    for (let val of projectList) {
+        inputProject.options[inputProject.options.length] = new Option(val, val);
     }
     return projectSection;
 };

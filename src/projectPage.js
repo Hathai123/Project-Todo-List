@@ -2,6 +2,7 @@ import { getState } from "./pageState.js";
 import { createToDoList } from "./todoCard.js";
 import { createElement, createSVG } from "./setContent.js";
 import { alertEditProject } from "./alert/callAlert.js";
+import { deleteProject } from "./manageData.js";
 
 export function projectPage() {
     const content = document.getElementById("content");
@@ -25,11 +26,11 @@ export function projectPage() {
     // if no activity show empty content
     const todoList = document.getElementById("todoList");
     if(!todoList.firstChild) {
-        content.appendChild(emptyContent());
+        content.appendChild(emptyContent(project));
     }
 }
 
-function emptyContent(){
+function emptyContent(project){
     const emptyProject = document.createElement("div");
     emptyProject.id = "emptyProject";
     const h3 = document.createElement("h3");
@@ -38,6 +39,13 @@ function emptyContent(){
     p.textContent = "Create a new to-do item or delete project.";
     const button = document.createElement("button");
     button.textContent = "Delete Project";
+    button.addEventListener("click",()=>{
+        deleteProject(project);
+        document.getElementById("navHome").click();
+        const projectLink = document.getElementById(project).parentNode;
+        projectLink.parentNode.removeChild(projectLink);
+        
+    })
     emptyProject.append(h3,p,button);
     return emptyProject;
 }
