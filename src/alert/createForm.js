@@ -127,12 +127,16 @@ export function formTodo(id) {
 export function formProject() {
     const form = document.createElement("form");
     form.name = "formProject";
-    form.appendChild(inputID());
-    form.appendChild(inputTitle("Title : e.g Work, Home"));
+    const theID = inputID();
+    form.appendChild(theID);
+    const theTitle = inputTitle("Title : e.g Work, Home");
+    form.appendChild(theTitle);
     form.appendChild(submitBtn());
     form.addEventListener("submit", (e) => {
         e.preventDefault();
-        submitForm(form);
+        if (validateProjectForm(theID.value, theTitle.value)) {
+            submitForm(form);
+        }
     })
     return form;
 };
@@ -180,4 +184,18 @@ function submitForm(form) {
     }
     form.reset();
     closeAlert();
+}
+
+//  validate project form no text startwith "__" and no same word in projectList
+function validateProjectForm(oldName, newName) {
+    const projectList = projectData.getList();
+    console.log(projectList);
+    if (newName.startsWith("__")) {
+        alert("Can't start project's name with __");
+        return false;
+    } else if (projectList.includes(newName)) {
+        alert("Already have " + newName);
+        return false;
+    } else
+        return true;
 }
