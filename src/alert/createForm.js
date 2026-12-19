@@ -53,6 +53,9 @@ function inputProject() {
     const projectList = projectData.getList();
     for (let val of projectList) {
         inputProject.options[inputProject.options.length] = new Option(val, val);
+        if (pageState.getState() === val) {
+            inputProject.options[inputProject.options.length - 1].selected = true;
+        }
     }
     return projectSection;
 };
@@ -169,7 +172,7 @@ function submitForm(form) {
                 // create new todo card then replace the old one
                 const newToDo = createToDoCard(todoData.getByID(dataObj.inputID));
                 const oldToDo = document.getElementById(dataObj.inputID);
-                oldToDo.parentNode.replaceChild(newToDo,oldToDo);
+                oldToDo.parentNode.replaceChild(newToDo, oldToDo);
                 break;
             case "formProject":
                 projectData.edit(dataObj);
