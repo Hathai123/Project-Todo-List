@@ -99,6 +99,7 @@ export const todoData = (function () {
         const activeStatus = todoList[index].isActive;
         todoList[index] = dataObj;
         todoList[index].isActive = activeStatus;
+        updateLocalStorage();
     };
     const updateLocalStorage = function(){
         localStorage.setItem("todoList", JSON.stringify(todoList));
@@ -125,6 +126,7 @@ export const projectData = (function () {
         const newName = dataObj.inputTitle;
         const index = projectList.indexOf(oldName);
         projectList[index] = newName;
+        updateLocalStorage();
     };
     const updateLocalStorage = function(){
         localStorage.setItem("projectList", JSON.stringify(projectList));
