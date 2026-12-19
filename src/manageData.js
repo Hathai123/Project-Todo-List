@@ -49,29 +49,29 @@ let noteList = [
 ];
 
 // when no localStorage add exampleData to localStorage
-// if (storageAvailable("localStorage")) {
-//     if (localStorage.getItem("todoList")) {
-//         todoList = JSON.parse(localStorage.getItem("todoList"));
-//     }
-//     else {
-//         localStorage.setItem("todoList", JSON.stringify(todoList));
-//     }
-//     if (localStorage.getItem("projectList")) {
-//         projectList = JSON.parse(localStorage.getItem("projectList"));
-//     }
-//     else {
-//         localStorage.setItem("projectList", JSON.stringify(projectList));
-//     }
-//     if (localStorage.getItem("noteList")) {
-//         noteList = JSON.parse(localStorage.getItem("noteList"));
-//     }
-//     else {
-//         localStorage.setItem("noteList", JSON.stringify(noteList));
-//     }
-// } else {
-//     // Too bad, no localStorage for us
-//     alert("No LocalStorage, Feature not Working");
-// }
+if (storageAvailable("localStorage")) {
+    if (localStorage.getItem("todoList")) {
+        todoList = JSON.parse(localStorage.getItem("todoList"));
+    }
+    else {
+        localStorage.setItem("todoList", JSON.stringify(todoList));
+    }
+    if (localStorage.getItem("projectList")) {
+        projectList = JSON.parse(localStorage.getItem("projectList"));
+    }
+    else {
+        localStorage.setItem("projectList", JSON.stringify(projectList));
+    }
+    if (localStorage.getItem("noteList")) {
+        noteList = JSON.parse(localStorage.getItem("noteList"));
+    }
+    else {
+        localStorage.setItem("noteList", JSON.stringify(noteList));
+    }
+} else {
+    // Too bad, no localStorage for us
+    alert("No LocalStorage, Feature not Working");
+}
 
 // todoData contain function use to interact with all todoList
 export const todoData = (function () {
@@ -147,7 +147,11 @@ export const noteData = (function () {
         noteList.splice(index, 1);
         updateLocalStorage();
     }
-    function edit() {
+    function edit(id,newTitle,newDetail) {
+        const index = findIndexOfObject(noteList, id);
+        noteList[index].inputTitle = newTitle;
+        noteList[index].inputDetail = newDetail;
+        updateLocalStorage();
     };
     const updateLocalStorage = function(){
         localStorage.setItem("noteList", JSON.stringify(noteList));

@@ -24,7 +24,8 @@ export function createOneNote(data) {
     }
 }
 
-
+// note title no character more than 40 detal no more than 400
+// when unselect save edit note
 function createNote(data) {
     const id = data["inputID"];
     const title = data["inputTitle"];
@@ -40,11 +41,32 @@ function createNote(data) {
     const noteTitle = createElement("div", "title");
     noteTitle.innerText = title;
     noteTitle.contentEditable = true;
+    noteTitle.addEventListener("keydown", (e) => {
+        check_charcount(e, 40);
+    });
+    noteTitle.addEventListener("focusout", () => {
+        noteData.edit(id,noteTitle.textContent,noteDetail.textContent);
+    });
+
     const noteDetail = createElement("div", "detail");
     noteDetail.innerText = detail;
     noteDetail.contentEditable = true;
+    noteDetail.addEventListener("keydown", (e) => {
+        check_charcount(e, 400);
+    });
+    noteDetail.addEventListener("focusout", () => {
+        noteData.edit(id,noteTitle.textContent,noteDetail.textContent);
+    });
+
     note.appendChild(closeBtn);
     note.appendChild(noteTitle);
     note.appendChild(noteDetail);
     return note;
 }
+
+function check_charcount(e, max) {
+    if (e.keyCode !== 8 && e.target.textContent.length >= max) {
+        e.preventDefault();
+    }
+}
+
