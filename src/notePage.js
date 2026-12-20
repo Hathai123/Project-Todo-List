@@ -45,7 +45,7 @@ function createNote(data) {
         check_charcount(e, 40);
     });
     noteTitle.addEventListener("focusout", () => {
-        noteData.edit(id,noteTitle.textContent,noteDetail.textContent);
+        noteData.edit(id,noteTitle.innerText,noteDetail.innerText);
     });
 
     const noteDetail = createElement("div", "detail");
@@ -55,7 +55,7 @@ function createNote(data) {
         check_charcount(e, 400);
     });
     noteDetail.addEventListener("focusout", () => {
-        noteData.edit(id,noteTitle.textContent,noteDetail.textContent);
+        noteData.edit(id,noteTitle.innerText,noteDetail.innerText);
     });
 
     note.appendChild(closeBtn);
